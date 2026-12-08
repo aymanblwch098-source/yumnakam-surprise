@@ -135,11 +135,43 @@ main{position:relative;z-index:1}
 @media(max-width:600px){.gallery-placeholder,.memory-gallery img{height:115px}.gallery-upload{font-size:10px;padding:10px 15px}}
 #hearts{z-index:0}
 main{z-index:1}
+
+/* Added interactive chapters: soundtrack, questions, secret rooms */
+.soundtrack{max-width:520px;margin:22px auto;padding:16px;border:1px solid #c9a783;background:#fff9f5;text-align:center;box-shadow:0 10px 28px #68445112}
+.soundtrack label{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #b58a61;border-radius:4px 18px 4px 18px;color:#754354;background:#fffaf6;font-size:11px;cursor:pointer}
+.soundtrack input{position:absolute;width:1px;height:1px;opacity:0}
+.soundtrack p{font-size:10px;color:#8b7478;line-height:2;margin:9px 0}
+.question-card{max-width:600px;margin:20px auto;padding:23px;border:1px solid #c9a783;background:#fffaf6;text-align:right;box-shadow:0 12px 30px #68445112}
+.question-card h3{font-size:17px;font-weight:500;color:#714254;margin:0 0 15px}
+.question-card textarea{width:100%;min-height:88px;resize:vertical;border:1px solid #d5b9a5;background:#fffdfb;padding:12px;border-radius:3px 14px 3px 14px;color:#573746;font:12px Vazirmatn,sans-serif;line-height:2;outline-color:#b58a61}
+.question-card .qnum{font:18px 'DM Serif Display',serif;color:#b58a61;margin-left:8px}
+.room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:620px;margin:25px auto}
+.room-tile{padding:18px 10px;border:1px solid #c9a783;background:linear-gradient(145deg,#fffaf6,#f0e1da);border-radius:4px 20px 4px 20px;cursor:pointer;transition:.3s}
+.room-tile:hover{transform:translateY(-4px);border-color:#9c6470}
+.room-tile b{display:block;color:#714254;font-size:13px;font-weight:500}
+.room-tile small{display:block;color:#8b7478;font-size:10px;margin-top:8px}
+.room-content{display:none;max-width:550px;margin:18px auto;padding:25px;background:#fffaf6;border:1px solid #b58a61;box-shadow:0 16px 35px #68445115;text-align:right}
+.room-content.show{display:block;animation:sceneIn .5s}
+.room-content h3{text-align:center;color:#985d70;font-size:22px;font-weight:500}
+.room-content p{font-size:12px;line-height:2.6;color:#745763}
+.admin-box{display:none;max-width:600px;margin:20px auto;padding:20px;border:1px dashed #b58a61;background:#fffaf6;text-align:right}
+.admin-box.show{display:block}
+.admin-box pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px Vazirmatn,sans-serif;line-height:2;color:#684451}
+@media(max-width:600px){.room-grid{gap:8px}.room-tile{padding:15px 7px}.room-tile b{font-size:11px}.question-card{padding:18px}}
+
 </style></head>
 <body><div id="stars" aria-hidden="true"></div><div id="hearts" aria-hidden="true"></div>
 <header><div class="logo">Yumnakam <span style="font:12px Vazirmatn,sans-serif;color:#a8757c">· یمنوکم</span></div><div class="chapter" id="chapter">یک سورپرایز خصوصی</div></header><div class="progress"><i id="progress"></i></div>
 <main>
-<section class="scene active" id="s0"><div class="wrap"><div class="kicker">یک دعوت‌نامه، فقط برای تو</div><h1 class="headline">امشب،<br><em>یک راز</em><br>منتظر توست.</h1><p class="sub">یمنوکم، این بار نمی‌خوام فقط بگم دوستت دارم… می‌خوام چند دقیقه وارد دنیایی بشی که با فکر تو ساخته شده.</p><div class="envelope-stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت دعوت‌نامه"><div class="flap"></div><div class="seal">Y</div></div><div class="envelope-caption">برای باز کردن دعوت‌نامه، پاکت را لمس کن</div></div><div class="paper" id="invitation"><div class="kicker" style="color:#a76b76;text-align:center">دعوت‌نامه‌ی مخصوص تو</div><h2>به یک شبِ مخصوص دعوتی</h2><p>مهمان عزیز من، یمنوکم…</p><p>برای تو چند لحظه کنار گذاشتم؛ چند انتخاب، یک خاطره، یک انتخاب و حرفی که شاید گفتنش رو همیشه عقب انداختم. عجله نکن. این چند دقیقه فقط مال توئه.</p><p style="text-align:center">با عشق، ایمانو ♥</p><div class="actions"><button class="gold" id="start">دعوت رو قبول می‌کنم ←</button></div></div></div></section>
+<section class="scene active" id="s0"><div class="wrap"><div class="kicker">یک دعوت‌نامه، فقط برای تو</div><h1 class="headline">امشب،<br><em>یک راز</em><br>منتظر توست.</h1><p class="sub">یمنوکم، این بار نمی‌خوام فقط بگم دوستت دارم… می‌خوام چند دقیقه وارد دنیایی بشی که با فکر تو ساخته شده.</p>
+<div class="soundtrack">
+  <div class="kicker">موسیقی این شب</div>
+  <p>آهنگ دلخواهت رو از گوشی انتخاب کن تا هنگام تجربه پخش بشه؛ فایل فقط روی همین دستگاه استفاده می‌شه.</p>
+  <label>♫ انتخاب آهنگ خودمون<input type="file" id="musicFile" accept="audio/*"></label>
+  <p id="musicStatus">هنوز آهنگی انتخاب نشده.</p>
+  <audio id="loveAudio" controls style="display:none;width:100%;margin-top:10px"></audio>
+</div>
+<div class="envelope-stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت دعوت‌نامه"><div class="flap"></div><div class="seal">Y</div></div><div class="envelope-caption">برای باز کردن دعوت‌نامه، پاکت را لمس کن</div></div><div class="paper" id="invitation"><div class="kicker" style="color:#a76b76;text-align:center">دعوت‌نامه‌ی مخصوص تو</div><h2>به یک شبِ مخصوص دعوتی</h2><p>مهمان عزیز من، یمنوکم…</p><p>برای تو چند لحظه کنار گذاشتم؛ چند انتخاب، یک خاطره، یک انتخاب و حرفی که شاید گفتنش رو همیشه عقب انداختم. عجله نکن. این چند دقیقه فقط مال توئه.</p><p style="text-align:center">با عشق، ایمانو ♥</p><div class="actions"><button class="gold" id="start">دعوت رو قبول می‌کنم ←</button></div></div></div></section>
 <section class="scene" id="s1"><div class="wrap"><div class="kicker">فصل اول · دنیای دونفره</div><h1 class="headline">اگه امشب<br><em>همه‌چی دست تو بود…</em></h1><p class="sub">کدوم لحظه رو انتخاب می‌کردی؟ انتخابت رو لمس کن؛ جواب تو، داستان بعدی رو باز می‌کنه.</p><div class="choice-grid" id="choices1">
 <button class="choice" data-answer="آرامش"><span class="num">01</span><b>یک شب آروم دونفره</b><small>بدون عجله، بدون شلوغی؛ فقط حرف و خنده</small></button>
 <button class="choice" data-answer="ماجراجویی"><span class="num">02</span><b>یک سفر بی‌برنامه</b><small>یک جاده‌ی تازه و کلی خاطره‌ی تازه</small></button>
@@ -149,13 +181,43 @@ main{z-index:1}
 <section class="scene" id="s3"><div class="wrap"><div class="kicker">فصل سوم · یک آرزو</div><h1 class="headline">یه آرزو انتخاب کن…<br><em>برای روزهای پیشِ رو</em></h1><p class="sub">از بین این سه تا، هرکدوم به دلت نزدیک‌تره رو انتخاب کن؛ شاید همین انتخاب، شروع یک خاطره‌ی قشنگ باشه.</p><div class="choice-grid" id="choices3"><button class="choice" data-wish="سفر"><span class="num">01</span><b>یه سفر دونفره</b><small>یه مسیر تازه، کلی عکس و خاطره</small></button><button class="choice" data-wish="قرار"><span class="num">02</span><b>یه قرارِ ساده و قشنگ</b><small>قدم زدن، حرف زدن و خندیدن</small></button><button class="choice" data-wish="آینده"><span class="num">03</span><b>ساختنِ روزهای بهتر</b><small>با صبوری، احترام و کنار هم بودن</small></button><button class="choice" data-wish="غافلگیری"><span class="num">04</span><b>یه سورپرایزِ غیرمنتظره</b><small>از اون لحظه‌هایی که تا مدت‌ها یادت می‌مونه</small></button></div><div class="response" id="wishResponse" aria-live="polite"></div><div class="actions"><button class="gold" id="next3" disabled>حالا نامه‌ی آخر… ←</button></div></div></section>
 
 <section class="scene" id="s4"><div class="wrap"><div class="kicker">فصل چهارم · فقط من و تو</div><h1 class="headline">کاش همین حالا…<br><em>کنار هم بودیم</em></h1><p class="sub">نه پشتِ صفحه‌ی گوشی، نه از دور… درست همین‌جا، کنار هم.</p><div class="intimate-stage"><span class="tiny-heart h1">♥</span><span class="tiny-heart h2">♡</span><span class="tiny-heart h3">♥</span><div class="couple-photo-frame"><div class="couple-art" role="img" aria-label="تصویرسازی هنری دو نفر در آغوش هم زیر آسمان غروب"><svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f2d6ca"/><stop offset=".62" stop-color="#d89da0"/><stop offset="1" stop-color="#815466"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff1d8"/><stop offset="1" stop-color="#f1c9aa" stop-opacity=".1"/></radialGradient><linearGradient id="dress" x2="1" y2="1"><stop stop-color="#593648"/><stop offset="1" stop-color="#9a6473"/></linearGradient></defs><rect width="640" height="420" fill="url(#sky)"/><circle cx="320" cy="170" r="118" fill="url(#sun)"/><path d="M0 300 Q110 250 210 300 T430 290 T640 285 V420 H0Z" fill="#795265" opacity=".35"/><path d="M0 350 Q150 310 300 350 T640 340 V420 H0Z" fill="#593b50" opacity=".55"/><g fill="#fff1e2" opacity=".7"><circle cx="86" cy="80" r="2"/><circle cx="520" cy="72" r="2"/><circle cx="470" cy="135" r="1.5"/><circle cx="155" cy="150" r="1.5"/></g><g stroke="#4e3447" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M240 210 C205 180 208 132 245 116 C277 102 303 129 298 164 C295 188 276 201 262 212" fill="#503649"/><path d="M250 211 C215 230 195 278 191 420 H360 C350 319 331 250 290 215Z" fill="url(#dress)"/><path d="M390 205 C426 178 426 133 392 115 C359 97 330 121 334 158 C337 183 356 201 373 213" fill="#694252"/><path d="M370 211 C408 232 439 281 447 420 H286 C295 319 321 251 370 211Z" fill="#654253"/><path d="M286 224 C307 245 335 248 361 226" fill="none" stroke="#d7a9a0" stroke-width="13"/><path d="M265 241 C300 274 358 276 392 239" fill="none" stroke="#e4b7a9" stroke-width="10"/><path d="M296 172 Q320 191 340 169" fill="none" stroke="#d8a4a0" stroke-width="4"/></g><path d="M314 284 C300 270 278 291 314 319 C350 291 328 270 314 284Z" fill="#f3c9c4" opacity=".9"/></svg></div><span class="photo-stamp">JUST US · ALWAYS</span></div><p class="intimate-caption">تصور کن سرت رو آروم به شونه‌م تکیه دادی… <em>دستت توی دستمه و هیچ‌کدوم عجله‌ای برای تموم شدن این لحظه نداریم.</em></p></div><div class="intimate-words"><p>نگاهت می‌کنم و بی‌اینکه چیزی بگم، لبخند می‌زنم؛ چون بعضی حرف‌ها وقتی چشم‌هات روبه‌روی چشم‌هامه، دیگه نیازی به گفتن ندارن.</p><p>اگه الان کنارم بودی، محکم بغلت می‌کردم؛ نه برای اینکه زمان متوقف بشه… برای اینکه دلم می‌خواد این لحظه رو تا جایی که می‌شه زندگی کنم.</p><p>تو همون آدمی هستی که دلم می‌خواد از نزدیک ببینمش، نه فقط توی خیال و صفحه‌ی گوشی. ♥</p></div><div class="actions"><button class="gold" id="next4">یه حرف دیگه مونده، فقط برای تو ←</button></div></div></section>
-<section class="scene" id="s5"><div class="wrap"><div class="kicker">فصل آخر · حرف دلم</div><h1 class="headline">و حالا…<br><em>حرفی برای تو</em></h1><p class="sub">تا اینجا انتخاب کردی، یک خاطره رو قاب گرفتی و آرزوت رو گفتی. فقط یک چیز مونده؛ حرفی که از اول برای گفتنش این شب رو ساختم.</p><div class="final"><div class="heart">♥</div><h2>برای تو، یمنوکم</h2><p>بعضی آدم‌ها فقط وارد زندگی آدم نمی‌شن؛ کم‌کم می‌شن بخشی از فکرهای روزانه، لبخندهای بی‌دلیل و آرزوهای قشنگش.</p><button class="gold" id="reveal">نامه‌ی آخر رو باز کن</button></div><article class="secret" id="secret"><div class="kicker" style="color:#a76b76;text-align:center">نامه‌ای از طرف ایمانو</div><h3>یمنوکمِ من…</h3><p>نمی‌خوام با جمله‌های قشنگِ تکراری غافلگیرت کنم. فقط می‌خوام بدونی بودنت برای من یک اتفاق معمولی نیست. از خنده‌هات، از حرف زدن‌هامون، حتی از لحظه‌های ساده‌ای که شاید خودت یادت نمونه، برای من چیزهایی می‌مونه که با هیچ هدیه‌ای عوضشون نمی‌کنم.</p><p>نمی‌تونم قول بدم همه‌ی روزها بی‌نقص باشن؛ اما می‌تونم بگم دلم می‌خواد توی روزهای خوبت کنارت ذوق کنم، روزهای سختت رو تنها نذاری و برای ساختن خاطره‌های قشنگ‌تر تلاش کنم.</p><p>اگر از این سورپرایز فقط یک چیز یادت بمونه، این باشه: تو برای من یک انتخابِ از روی عادت نیستی؛ کسی هستی که با بودنش، خیلی چیزها قشنگ‌تر می‌شن.</p><p class="sign">دوش دالمت، یمنوکم ♥</p><p style="text-align:center">همیشه با عشق، ایمانو</p></article><div class="actions"><button class="ghost" id="restart">از اول دوباره تجربه کن ↻</button></div></div></section>
+
+<section class="scene" id="s5"><div class="wrap">
+<div class="kicker">فصل پنجم · چند سؤال از دل</div>
+<h1 class="headline">حالا نوبت توئه…<br><em>صادقانه جواب بده</em></h1>
+<p class="sub">جواب درست و غلطی وجود نداره. هرچی توی دلت هست بنویس؛ پاسخ‌ها روی همین گوشی ذخیره می‌شن.</p>
+<div class="question-card"><h3><span class="qnum">01</span> کدوم لحظه کنار من بیشتر از همه به دلت نشسته؟</h3><textarea data-question="لحظه‌ی به‌یادموندنی" placeholder="هرچی دوست داری بنویس…"></textarea></div>
+<div class="question-card"><h3><span class="qnum">02</span> اگه همین الان کنار هم بودیم، اولین چیزی که می‌گفتی چی بود؟</h3><textarea data-question="اولین حرف" placeholder="جوابت رو اینجا بنویس…"></textarea></div>
+<div class="question-card"><h3><span class="qnum">03</span> دوست داری چه خاطره‌ای رو با هم بسازیم؟</h3><textarea data-question="خاطره‌ی آینده" placeholder="آرزوت رو تعریف کن…"></textarea></div>
+<div class="question-card"><h3><span class="qnum">04</span> چه چیزی باعث می‌شه بیشتر احساس دوست‌داشته‌شدن کنی؟</h3><textarea data-question="زبان عشق" placeholder="با خیال راحت توضیح بده…"></textarea></div>
+<div class="question-card"><h3><span class="qnum">05</span> یه حرفی که شاید تا حالا بهم نگفتی؟</h3><textarea data-question="حرف نگفته" placeholder="این یکی فقط از دل خودت…"></textarea></div>
+<div class="actions"><button class="gold" id="saveAnswers">جواب‌هام تموم شد ♥</button><button class="ghost" id="toRooms">رفتن به اتاق‌های مخفی ←</button></div>
+<div class="response" id="savedNotice" aria-live="polite"></div>
+<div class="admin-box" id="adminBox"><h3>پاسخ‌های ذخیره‌شده روی این دستگاه</h3><pre id="adminAnswers"></pre><p>برای دیدن پاسخ‌ها روی دستگاه خودت، فاطی باید این داده‌ها را به تو منتقل کند. این نسخه هنوز همگام‌سازی آنلاین ندارد.</p></div>
+<div class="actions"><button class="ghost" id="adminView">نمایش پنل پاسخ‌ها روی همین گوشی</button></div>
+</div></section>
+<section class="scene" id="s6"><div class="wrap">
+<div class="kicker">فصل ششم · سه درِ مخفی</div><h1 class="headline">هر در،<br><em>یک غافلگیری</em></h1>
+<p class="sub">هر اتاق رمز خودش رو داره. رمزها رو حدس بزن و ببین پشت هر در چی منتظرته.</p>
+<div class="room-grid">
+<button class="room-tile" data-room="letter"><span class="num">01</span><b>اتاق نامه</b><small>یک حرف پنهان</small></button>
+<button class="room-tile" data-room="promise"><span class="num">02</span><b>اتاق قول‌ها</b><small>سه قول از ته دل</small></button>
+<button class="room-tile" data-room="dream"><span class="num">03</span><b>اتاق آرزوها</b><small>یک آینده‌ی قشنگ</small></button>
+</div>
+<div class="actions"><button class="ghost" id="finishRooms">رفتن به پایان داستان ←</button></div>
+<div class="response" id="roomNotice"></div>
+<div class="room-content" id="room-letter"><h3>نامه‌ی پنهان</h3><p>گاهی دلم می‌خواد زمان رو نگه دارم؛ نه برای همیشه، فقط برای چند دقیقه‌ای که صدای خنده‌ت نزدیکمه و لازم نیست برای گفتنِ دلتنگی دنبال کلمه بگردم.</p><p style="text-align:center">دوش دالمت ♥</p></div>
+<div class="room-content" id="room-promise"><h3>قول‌هایی که می‌خوام جدی بگیرم</h3><p>۱. وقتی حرفی داری، با دقت گوش بدم.</p><p>۲. توی روزهای سخت، به جای قضاوت کنارت باشم.</p><p>۳. برای ساختن لحظه‌های خوب، فقط به حرف اکتفا نکنم.</p></div>
+<div class="room-content" id="room-dream"><h3>اتاق آرزوها</h3><p>یه روزی که هیچ عجله‌ای نداریم؛ یه مسیر قشنگ، دست‌های گره‌خورده، کلی عکس و خنده… و خاطره‌هایی که بعداً با دیدنشون دوباره لبخند بزنیم.</p></div>
+</div></section>
+
+<section class="scene" id="s7"><div class="wrap"><div class="kicker">فصل آخر · حرف دلم</div><h1 class="headline">و حالا…<br><em>حرفی برای تو</em></h1><p class="sub">تا اینجا انتخاب کردی، یک خاطره رو قاب گرفتی و آرزوت رو گفتی. فقط یک چیز مونده؛ حرفی که از اول برای گفتنش این شب رو ساختم.</p><div class="final"><div class="heart">♥</div><h2>برای تو، یمنوکم</h2><p>بعضی آدم‌ها فقط وارد زندگی آدم نمی‌شن؛ کم‌کم می‌شن بخشی از فکرهای روزانه، لبخندهای بی‌دلیل و آرزوهای قشنگش.</p><button class="gold" id="reveal">نامه‌ی آخر رو باز کن</button></div><article class="secret" id="secret"><div class="kicker" style="color:#a76b76;text-align:center">نامه‌ای از طرف ایمانو</div><h3>یمنوکمِ من…</h3><p>نمی‌خوام با جمله‌های قشنگِ تکراری غافلگیرت کنم. فقط می‌خوام بدونی بودنت برای من یک اتفاق معمولی نیست. از خنده‌هات، از حرف زدن‌هامون، حتی از لحظه‌های ساده‌ای که شاید خودت یادت نمونه، برای من چیزهایی می‌مونه که با هیچ هدیه‌ای عوضشون نمی‌کنم.</p><p>نمی‌تونم قول بدم همه‌ی روزها بی‌نقص باشن؛ اما می‌تونم بگم دلم می‌خواد توی روزهای خوبت کنارت ذوق کنم، روزهای سختت رو تنها نذاری و برای ساختن خاطره‌های قشنگ‌تر تلاش کنم.</p><p>اگر از این سورپرایز فقط یک چیز یادت بمونه، این باشه: تو برای من یک انتخابِ از روی عادت نیستی؛ کسی هستی که با بودنش، خیلی چیزها قشنگ‌تر می‌شن.</p><p class="sign">دوش دالمت، یمنوکم ♥</p><p style="text-align:center">همیشه با عشق، ایمانو</p></article><div class="actions"><button class="ghost" id="restart">از اول دوباره تجربه کن ↻</button></div></div></section>
 </main>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const scenes=$$('.scene');
-const chapterNames=['یک سورپرایز خصوصی','فصل اول · انتخاب تو','فصل دوم · خاطره‌ی ما','فصل سوم · آرزوی تو','فصل چهارم · من و تو','فصل آخر · حرف دلم'];
+const chapterNames=['یک سورپرایز خصوصی','فصل اول · انتخاب تو','فصل دوم · خاطره‌ی ما','فصل سوم · آرزوی تو','فصل چهارم · من و تو','فصل پنجم · سؤال‌های تو','فصل ششم · اتاق‌های مخفی','فصل آخر · حرف دلم'];
 let photoUrl=null, galleryUrls=[], chosen='';
 function go(n){
  if(!Number.isInteger(n)||n<0||n>=scenes.length)return;
@@ -197,6 +259,8 @@ $('#next1')?.addEventListener('click',()=>{if(chosen)go(2);});
 $('#next2')?.addEventListener('click',()=>go(3));
 $('#next3')?.addEventListener('click',()=>{if($('#wishResponse')?.classList.contains('show'))go(4);});
 $('#next4')?.addEventListener('click',()=>go(5));
+$('#toRooms')?.addEventListener('click',()=>go(6));
+$('#finishRooms')?.addEventListener('click',()=>go(7));
 const photoInput=$('#photoFile'), galleryInput=$('#galleryFiles');
 function showLocalPhotos(files){
  const valid=Array.from(files||[]).filter(file=>file.type&&file.type.startsWith('image/')).slice(0,4);
@@ -243,12 +307,52 @@ $('#restart')?.addEventListener('click',()=>{
  if(placeholder)placeholder.style.display='inline';
  if(status)status.textContent='هنوز عکسی انتخاب نشده؛ می‌تونی این بخش رو هم رد کنی.';const gallery=$('#memoryGallery');if(gallery)$('#memoryGallery figure').forEach(card=>{const img=card.querySelector('img'),ph=card.querySelector('.gallery-placeholder');if(img){img.removeAttribute('src');img.style.display='none';}if(ph)ph.style.display='grid';});
  go(0);if(envelope)envelope.classList.remove('open');
+ $('.room-content').forEach(el=>el.classList.remove('show'));$('#adminBox')?.classList.remove('show');
  const invitation=$('#invitation');if(invitation)invitation.classList.remove('show');
  ['#answer1','#wishResponse','#secret'].forEach(s=>{const el=$(s);if(el){el.classList.remove('show');el.textContent='';}});
  ['#next1','#next3'].forEach(s=>{const el=$(s);if(el)el.disabled=true;});
  $$('#choices1 .choice, #choices3 .choice').forEach(x=>x.classList.remove('selected'));
  chosen='';if(reveal){reveal.disabled=false;reveal.textContent='نامه‌ی آخر رو باز کن';}
 });
+
+/* User-selected soundtrack: playback is local and requires a user gesture */
+let musicUrl=null;
+$('#musicFile')?.addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0],audio=$('#loveAudio'),status=$('#musicStatus');
+ if(!file||!file.type.startsWith('audio/')){if(status)status.textContent='لطفاً یک فایل صوتی انتخاب کن.';return;}
+ if(musicUrl)URL.revokeObjectURL(musicUrl);
+ musicUrl=URL.createObjectURL(file);
+ if(audio){audio.src=musicUrl;audio.style.display='block';audio.load();}
+ if(status)status.textContent='آهنگ انتخاب شد؛ برای پخش دکمه‌ی ▶ را بزن.';
+});
+/* Save answers locally. They are not transmitted to another device. */
+const ANSWER_KEY='yumnakam_surprise_answers_v1';
+$('#saveAnswers')?.addEventListener('click',()=>{
+ const data={savedAt:new Date().toISOString(),answers:{}};
+ $('[data-question]').forEach(el=>data.answers[el.dataset.question]=el.value.trim());
+ try{localStorage.setItem(ANSWER_KEY,JSON.stringify(data));response($('#savedNotice'),'جواب‌هات روی همین گوشی ذخیره شد. ♥');}
+ catch(err){response($('#savedNotice'),'ذخیره‌سازی در این مرورگر در دسترس نیست؛ جواب‌ها رو قبل از بستن صفحه کپی کن.');}
+});
+$('#adminView')?.addEventListener('click',()=>{
+ const box=$('#adminBox'),pre=$('#adminAnswers');let data=null;
+ try{data=JSON.parse(localStorage.getItem(ANSWER_KEY)||'null');}catch(e){}
+ if(!data){response($('#savedNotice'),'هنوز جوابی روی این دستگاه ذخیره نشده.');return;}
+ if(pre)pre.textContent=Object.entries(data.answers||{}).map(([q,a])=>q+'\n'+(a||'—')).join('\n\n');
+ box?.classList.toggle('show');
+});
+/* Each secret room has its own passphrase prompt. */
+const roomCodes={letter:'YUMN',promise:'FATI',dream:'DOOST'};
+$('.room-tile').forEach(tile=>tile.addEventListener('click',()=>{
+ const key=tile.dataset.room,code=window.prompt('رمز این اتاق رو وارد کن:');
+ if(code===null)return;
+ if(String(code).trim().toUpperCase()!==roomCodes[key]){
+  response($('#roomNotice'),'این رمز درست نیست؛ یه بار دیگه حدس بزن ♥');return;
+ }
+ $('.room-content').forEach(el=>el.classList.remove('show'));
+ $('#room-'+key)?.classList.add('show');
+ response($('#roomNotice'),'در باز شد؛ این بخش فقط برای توئه ♥');
+}));
+
 const hearts=$('#hearts');
 if(hearts){
  const fragment=document.createDocumentFragment();
