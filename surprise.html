@@ -35,6 +35,17 @@
 .floating-hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:19}
 .floating-heart{position:absolute;bottom:-50px;color:#e99bad;text-shadow:0 0 15px #ff5e8a88;opacity:0;animation:heart-rise linear infinite;filter:drop-shadow(0 0 6px #d45d7a55)}
 @keyframes heart-rise{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.65);opacity:0}12%{opacity:.55}80%{opacity:.4}100%{transform:translate3d(var(--drift),-115vh,0) rotate(24deg) scale(1.25);opacity:0}}
+
+/* Room-to-room journey controls and romantic photo caption */
+.room-navigation{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 8px;padding-top:18px;border-top:1px solid #c9a66b33}
+.room-navigation button{border:1px solid #c9a66b77;border-radius:999px;padding:11px 18px;background:linear-gradient(135deg,#3b2630,#17131a);color:#f2d9b2;font-size:12px;cursor:pointer;transition:.25s;box-shadow:0 6px 20px #0005}
+.room-navigation button:hover{transform:translateY(-2px);border-color:#f0d7a8;box-shadow:0 8px 25px #c88d9b33}
+.room-navigation button:disabled{opacity:.35;cursor:default;transform:none}
+.photo-love-note{position:relative;margin:18px 0 4px;padding:22px 18px;text-align:center;border:1px solid #d5ad7955;background:linear-gradient(135deg,#241821dd,#121116ee);box-shadow:0 12px 30px #0005}
+.photo-love-note:before,.photo-love-note:after{content:"♥";position:absolute;color:#d88b9c;font-size:15px;opacity:.8}
+.photo-love-note:before{top:9px;right:13px}.photo-love-note:after{bottom:8px;left:13px}
+.photo-love-note p{margin:0;color:#ead8ca;font-size:13px;line-height:2.4}
+.photo-love-note .note-sign{display:block;margin-top:9px;color:#d9b477;font:italic 16px var(--serif);direction:ltr}
 </style></head>
 <body><div class="ambient"></div><div class="noise"></div>
 <header class="header"><div class="brand">THE YUMNAKAM MUSEUM</div><small>یک مجموعه‌ی خصوصی · فقط برای یک نفر</small><button class="sound" id="soundBtn" type="button">♫ موسیقی</button></header>
@@ -70,6 +81,26 @@ let photoUrl=null;$('#memoryFile').addEventListener('change',e=>{const f=e.targe
 let voiceUrl=null;$('#voiceFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f||!f.type.startsWith('audio/'))return;if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=URL.createObjectURL(f);const p=$('#voicePlayer');p.src=voiceUrl;p.classList.add('show');$('#audioStatus').textContent='فایل آماده‌ی پخشه: '+f.name;});
 $('#revealBtn').addEventListener('click',()=>{$('#reveal').classList.add('open');$('#revealBtn').textContent='اثر باز شد ♥';$('#revealBtn').disabled=true;$('#reveal').scrollIntoView({behavior:'smooth',block:'center'});});
 $('#soundBtn').addEventListener('click',async()=>{const a=$('#ambience'),b=$('#soundBtn');try{if(a.paused){a.volume=.22;await a.play();b.textContent='♫ موسیقی روشن';}else{a.pause();b.textContent='♫ موسیقی';}}catch(e){b.textContent='موسیقی در دسترس نیست';}});
+
+
+/* Guided next-room navigation */
+(()=>{
+ const panels=[...document.querySelectorAll('.room-panel')];
+ panels.forEach((panel,index)=>{
+  const nav=document.createElement('div');nav.className='room-navigation';
+  const prev=document.createElement('button');prev.type='button';prev.textContent=index===0?'⌂ ورودی موزه':'→ اتاق قبلی';
+  const next=document.createElement('button');next.type='button';next.textContent=index===panels.length-1?'♥ پایان بازدید':'اتاق بعدی ←';
+  prev.addEventListener('click',()=>{if(index===0){document.getElementById('backHome')?.click();}else showRoom(panels[index-1].id);});
+  next.addEventListener('click',()=>{if(index===panels.length-1){document.getElementById('revealBtn')?.scrollIntoView({behavior:'smooth',block:'center'});}else showRoom(panels[index+1].id);});
+  nav.append(prev,next);panel.appendChild(nav);
+ });
+ const photo=document.querySelector('#room2 .room-photo');
+ if(photo&&!document.querySelector('.photo-love-note')){
+  const note=document.createElement('div');note.className='photo-love-note';
+  note.innerHTML='<p>اگه می‌شد تمام قشنگیِ دنیا رو توی یک قاب جا داد،<br>باز هم برای تو کم می‌آوردم…<br>چون تو فقط یک تصویرِ زیبا نیستی؛<br>همون حسی هستی که دیدنش، دلم رو آروم می‌کنه.<br>کاش هر بار که به این قاب نگاه می‌کنی،<br>یادت بیاد یک نفر از ته دلش خوشبختیِ تو رو می‌خواد.</p><span class="note-sign">دوش دالمت، یمنوکم ♥</span>';
+  photo.insertAdjacentElement('afterend',note);
+ }
+})();
 
 /* Gentle floating hearts and cinematic picture frames */
 (()=>{
