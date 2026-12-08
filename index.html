@@ -40,12 +40,24 @@ body:before,body:after{content:"";position:fixed;pointer-events:none;border-radi
 .firework{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe5a9;box-shadow:0 0 9px 3px #ffd6a2;animation:burst 1.15s ease-out forwards;pointer-events:none}
 @keyframes balloonFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
 @keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.5)}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
+
+.love-gallery{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:125px 125px;gap:9px;margin:12px 0 22px}
+.love-shot{position:relative;overflow:hidden;border-radius:19px;border:1px solid #ffffff25;box-shadow:0 12px 32px #0005}
+.love-shot:first-child{grid-row:span 2}
+.love-shot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88);transition:transform .7s}
+.love-shot:hover img{transform:scale(1.06)}
+.love-shot:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#170c19b8)}
+.love-shot span{position:absolute;z-index:1;bottom:9px;right:11px;font-size:10px;color:#fff4ed;text-shadow:0 2px 6px #000}
+.music-credit{font-size:9px;color:#a994a3;line-height:1.8;text-align:center;margin:10px auto 0;max-width:470px}
+@media(max-width:440px){.love-gallery{grid-template-rows:105px 105px;gap:7px}}
 </style></head>
 <body>
+<audio id="bgMusic" preload="none" loop><source src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3" type="audio/mpeg"></audio>
 <div class="float">♥</div><div class="float">✦</div><div class="float">♡</div>
 <main class="shell">
 <div class="topline"><div class="brandmark"><i>✧</i> یک قصه، فقط برای دو نفر</div><button id="musicToggle" class="sound" type="button" onclick="toggleMusic()">♫ موسیقی خاموش</button></div>
 <header class="hero"><div class="halo"><span>♥</span></div><div class="eyebrow">A PRIVATE LOVE STORY</div><h1>برای یمنوکم</h1><p>یه دنیای کوچیک ساختم؛ پر از خاطره، شیطنت، سؤال و حرف‌هایی که شاید همیشه فرصت گفتنشون رو نداشتیم.</p><div class="ornament">✧ · ♥ · ✧</div></header>
+<div class="love-gallery" aria-label="لحظه‌های عاشقانه"><div class="love-shot"><img src="https://images.unsplash.com/photo-1596476792213-b30b2dc0e7c5?auto=format&fit=crop&fm=jpg&q=85&w=1400" alt="دو نفر عاشق در ساحل هنگام غروب" loading="eager"><span>کنار هم، تا غروب… ♥</span></div><div class="love-shot"><img src="https://images.unsplash.com/photo-1767481754930-ae2186c3330c?auto=format&fit=crop&fm=jpg&q=85&w=1400" alt="دست در دست هم و تماشای غروب" loading="lazy"><span>دست تو، دست من</span></div><div class="love-shot"><img src="https://images.unsplash.com/photo-1559769732-3a943df124b0?auto=format&fit=crop&fm=jpg&q=85&w=1400" alt="آغوش عاشقانه هنگام غروب" loading="lazy"><span>جای امن من، آغوش تو</span></div></div>
 <section id="home" class="panel center enter">
 <div class="eyebrow">WELCOME TO OUR LITTLE WORLD</div><h2 class="title" style="font-size:23px;margin-top:12px">این قصه با تو قشنگ‌تره…</h2>
 <p class="muted">پنج فصل در انتظارته. هر قفل با یه رمز باز می‌شه و هر جواب، یه تکه از قصه‌مونه. عجله نکن؛ اینجا برای لذت بردن از لحظه‌هاست.</p>
@@ -76,7 +88,7 @@ body:before,body:after{content:"";position:fixed;pointer-events:none;border-radi
 <div id="endActions" class="actions hide"><button class="btn" onclick="shareAnswers()">فرستادن جواب‌ها برای ایمانو</button><button class="btn ghost" onclick="showMap()">مرور فصل‌ها</button></div>
 </section>
 <section id="report" class="panel hide"><div class="eyebrow">PRIVATE ANSWER REPORT</div><h2 class="title">گزارش جواب‌ها</h2><p class="muted">جواب‌ها روی همین دستگاه ذخیره می‌شن. برای فرستادنشون به ایمانو، دکمه اشتراک‌گذاری رو بزن.</p><div id="reportContent"></div><div class="actions"><button class="btn" onclick="shareAnswers()">ارسال / دریافت فایل جواب‌ها</button><button class="btn ghost" onclick="showHome()">بازگشت</button></div></section>
-<footer class="footer">ساخته شده از دل، برای یک دلِ خاص <span style="color:var(--rose)">♥</span></footer>
+<footer class="footer">ساخته شده از دل، برای یک دلِ خاص <span style="color:var(--rose)">♥</span><p class="music-credit">موسیقی: Gymnopédie No. 1 — Kevin MacLeod · مجوز CC BY 3.0 · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" style="color:#e8c99a">شرایط استفاده</a></p><p class="music-credit">تصاویر نمایشی: Unsplash · این تصاویر، عکس واقعی شما دو نفر نیستند.</p></footer>
 </main><div id="toast" class="toast"></div>
 <script>
 const chapters=[
@@ -141,5 +153,5 @@ function reportText(){let lines=["پاسخ‌های یمنوکم",""];for(let i=
 function openReport(){hideScreens();$("report").classList.remove("hide");let html="";for(let i=0;i<20;i++){let a=state.answers[i];if(a)html+='<div class="panel" style="padding:14px;margin:10px 0"><b style="font-size:12px">'+(i+1)+". "+escapeHtml(a.question)+'</b><p class="muted">انتخاب: '+escapeHtml(a.answer)+'</p><p class="tiny">توضیح: '+escapeHtml(a.explanation)+'</p></div>'}if(!html)html='<p class="muted">هنوز جوابی ثبت نشده.</p>';html+='<div class="divider"></div><p class="muted">پیام پایانی: '+escapeHtml(state.finalMessage||"ثبت نشده")+'</p><p class="tiny">تعداد جواب‌ها: '+Object.keys(state.answers).length+' از ۲۰</p>';$("reportContent").innerHTML=html}
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function shareAnswers(){let text=reportText();try{if(navigator.share){await navigator.share({title:"پاسخ‌های یمنوکم ❤️",text});toast("پنجره ارسال باز شد")}else{let blob=new Blob([text],{type:"text/plain;charset=utf-8"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download="yumnakam-answers.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast("فایل جواب‌ها آماده شد")}}catch(e){if(e.name!=="AbortError")toast("برای ارسال، دوباره تلاش کن")}}
-function toggleMusic(){toast("برای قراردادن آهنگ اختصاصی، فایل MP3 باید به پروژه اضافه شود.")}
+async function toggleMusic(){const a=$("bgMusic"),b=$("musicToggle");if(a.paused){try{a.volume=.34;await a.play();b.textContent="♫ موسیقی روشن";toast("موسیقی عاشقانه پخش شد ❤️")}catch(e){toast("پخش موسیقی ممکن نشد؛ اتصال اینترنت رو بررسی کن.")}}else{a.pause();b.textContent="♫ موسیقی خاموش";toast("موسیقی متوقف شد")}}
 </script></body></html>
