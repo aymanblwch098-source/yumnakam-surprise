@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100b12"><title>یک شب، یک راز | برای یمنوکم</title>
+<meta name="theme-color" content="#f7eee9"><meta name="description" content="یک تجربه‌ی عاشقانه و خصوصی برای یمنوکم"><meta name="color-scheme" content="light"><title>یک شب، یک راز | برای یمنوکم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@ body:before{content:"";position:fixed;inset:12px;pointer-events:none;z-index:30;
 body:after{content:"";position:fixed;inset:19px;pointer-events:none;z-index:30;border:1px solid #b58a611c}
 button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,label:focus-within{outline:2px solid #a96d7b;outline-offset:4px}::selection{background:#d9a8ad77}
 #stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.star{width:3px;height:3px;background:#b98c78;opacity:.38;box-shadow:0 0 8px #c28f86;animation:twinkle 4s ease-in-out infinite alternate}
+.star{position:absolute;display:block;width:3px;height:3px;background:#b98c78;opacity:.38;box-shadow:0 0 8px #c28f86;animation:twinkle 4s ease-in-out infinite alternate}
 @keyframes twinkle{to{opacity:.12;transform:scale(.55)}}
 header{height:66px;position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(25px,6vw,80px);background:#faf4efd9;border-bottom:1px solid #b58a612c;backdrop-filter:blur(18px)}
 .logo{font:italic 19px 'DM Serif Display',serif;color:#754354;letter-spacing:.3px}
@@ -22,7 +22,7 @@ header{height:66px;position:fixed;z-index:20;inset:0 0 auto;display:flex;align-i
 .progress{position:fixed;z-index:21;top:65px;left:0;right:0;height:2px;background:#6c3e4b10}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c58b8e,#b58a61);transition:width .6s}
 main{position:relative;z-index:1}
-.scene{min-height:100svh;padding:112px 24px 65px;display:none;align-items:center;justify-content:center;animation:sceneIn .9s both}
+.scene{min-height:100vh;min-height:100svh;padding:112px 24px 65px;display:none;align-items:center;justify-content:center;animation:sceneIn .9s both}
 .scene.active{display:flex}
 @keyframes sceneIn{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:none}}
 .wrap{width:min(100%,760px);margin:auto;text-align:center;position:relative;padding:15px 0}
@@ -73,7 +73,7 @@ main{position:relative;z-index:1}
 .intimate-stage{position:relative;max-width:570px;margin:28px auto 22px;padding:20px 14px 14px;border:1px solid #c9a783;background:radial-gradient(ellipse at 50% 35%,#f1d8d2,#ead6d0 68%);box-shadow:0 22px 55px #6844511c;overflow:hidden}
 .intimate-stage:before,.intimate-stage:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #b58a6138;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%)}
 .intimate-stage:after{width:240px;height:240px}
-.couple-art{position:relative;z-index:1;width:100%;max-height:340px;display:block;filter:drop-shadow(0 12px 20px #68445122)}
+
 .intimate-caption{position:relative;z-index:2;margin:0 auto 4px;max-width:440px;color:#704b59;font-size:12px;line-height:2.5}
 .intimate-caption em{color:#a75f72;font-style:normal}
 .tiny-heart{position:absolute;color:#b87583;opacity:.75;animation:floatHeart 5s ease-in-out infinite}
@@ -91,7 +91,7 @@ main{position:relative;z-index:1}
  .choice b{font-size:13px}.choice small{font-size:10px}
  .memory-card{grid-template-columns:1fr 112px;gap:13px;padding:12px}.photo{max-height:205px;border-width:5px}
  .memory-card h3{font-size:16px}.memory-card p{font-size:10px;line-height:2.3}
- .paper,.secret{padding:25px 20px}.intimate-stage{padding:15px 10px 13px}.couple-art{max-height:270px}
+ .paper,.secret{padding:25px 20px}.intimate-stage{padding:15px 10px 13px}
  .intimate-words{padding:17px}.intimate-words p{font-size:12px;line-height:2.65}
  .final{padding:31px 20px}
 }
@@ -121,25 +121,113 @@ main{position:relative;z-index:1}
 <button class="choice" data-answer="ماجراجویی"><span class="num">02</span><b>یک سفر بی‌برنامه</b><small>یک جاده‌ی تازه و کلی خاطره‌ی تازه</small></button>
 <button class="choice" data-answer="خنده"><span class="num">03</span><b>یک روز پر از خنده</b><small>از اون روزهایی که دلت نمی‌خواد تموم بشه</small></button>
 <button class="choice" data-answer="رویا"><span class="num">04</span><b>یک آرزوی مشترک</b><small>چیزی که هنوز نساختیم، ولی می‌تونیم بسازیم</small></button></div><div class="response" id="answer1" aria-live="polite"></div><div class="actions"><button class="gold" id="next1" disabled>بریم سراغ خاطره‌ی بعدی ←</button></div></div></section>
-<section class="scene" id="s2"><div class="wrap"><div class="kicker">فصل دوم · یک خاطره</div><h1 class="headline">بعضی لحظه‌ها<br><em>قاب نمی‌خوان…</em></h1><p class="sub">چون هر بار به یادشون می‌افتی، دوباره زنده می‌شن. اینجا یک عکس واقعی از خودتون بذار تا این بخش فقط مال شما باشه.</p><div class="memory-card"><div><div class="kicker">خاطره‌ی خودمون</div><h3>یک تکه از دنیای خودمون</h3><p>عکس دلخواهت رو از گوشی انتخاب کن. تصویر فقط در همین مرورگر نمایش داده می‌شه و جایی آپلود نمی‌شه.</p><label class="file">＋ انتخاب عکس واقعی<input type="file" id="photoFile" accept="image/*"></label><p id="photoStatus">هنوز عکسی انتخاب نشده؛ می‌تونی این بخش رو هم رد کنی.</p></div><div class="photo"><span class="ph" id="photoPlaceholder">♡</span><img id="photoPreview" alt="عکس انتخاب‌شده‌ی شما"></div></div><div class="memory-gallery"><figure><img src="https://images.unsplash.com/photo-1769050737970-471c04c0678d?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixlib=rb-4.1.0&amp;q=75&amp;w=900" alt="لحظه عاشقانه دونفره هنگام غروب" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>نگاه‌هایی که حرف می‌زنن</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1650595807415-febe257c2a94?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixlib=rb-4.1.0&amp;q=75&amp;w=900" alt="زوجی دست در دست در غروب" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>آروم، کنار هم</figcaption></figure><figure><img src="https://images.pexels.com/photos/33492186/pexels-photo-33492186.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="دست‌های گره‌خورده دونفر در نور غروب" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>دست تو، دست من</figcaption></figure></div><p class="sub" style="font-size:12px">«قشنگ‌ترین قاب، همونیه که وقتی نگاهش می‌کنی، لبخندت بی‌اختیار میاد.»</p><div class="actions"><button class="gold" id="next2">بریم برای یک آرزوی قشنگ ←</button></div></div></section>
+<section class="scene" id="s2"><div class="wrap"><div class="kicker">فصل دوم · یک خاطره</div><h1 class="headline">بعضی لحظه‌ها<br><em>قاب نمی‌خوان…</em></h1><p class="sub">چون هر بار به یادشون می‌افتی، دوباره زنده می‌شن. اینجا یک عکس واقعی از خودتون بذار تا این بخش فقط مال شما باشه.</p><div class="memory-card"><div><div class="kicker">خاطره‌ی خودمون</div><h3>یک تکه از دنیای خودمون</h3><p>عکس دلخواهت رو از گوشی انتخاب کن. تصویر فقط در همین مرورگر نمایش داده می‌شه و جایی آپلود نمی‌شه.</p><label class="file">＋ انتخاب عکس واقعی<input type="file" id="photoFile" accept="image/*"></label><p id="photoStatus">هنوز عکسی انتخاب نشده؛ می‌تونی این بخش رو هم رد کنی.</p></div><div class="photo"><span class="ph" id="photoPlaceholder">♡</span><img id="photoPreview" alt="عکس انتخاب‌شده‌ی شما"></div></div><div class="memory-gallery"><figure><img src="https://images.pexels.com/photos/7600539/pexels-photo-7600539.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="لحظه عاشقانه دونفره هنگام غروب" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>نگاه‌هایی که حرف می‌زنن</figcaption></figure><figure><img src="https://images.pexels.com/photos/18053675/pexels-photo-18053675.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="زوجی دست در دست در غروب" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>آروم، کنار هم</figcaption></figure><figure><img src="https://images.pexels.com/photos/13267139/pexels-photo-13267139.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="دست‌های گره‌خورده دونفر در نور غروب" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>دست تو، دست من</figcaption></figure></div><p class="sub" style="font-size:12px">«قشنگ‌ترین قاب، همونیه که وقتی نگاهش می‌کنی، لبخندت بی‌اختیار میاد.»</p><div class="actions"><button class="gold" id="next2">بریم برای یک آرزوی قشنگ ←</button></div></div></section>
 <section class="scene" id="s3"><div class="wrap"><div class="kicker">فصل سوم · یک آرزو</div><h1 class="headline">یه آرزو انتخاب کن…<br><em>برای روزهای پیشِ رو</em></h1><p class="sub">از بین این سه تا، هرکدوم به دلت نزدیک‌تره رو انتخاب کن؛ شاید همین انتخاب، شروع یک خاطره‌ی قشنگ باشه.</p><div class="choice-grid" id="choices3"><button class="choice" data-wish="سفر"><span class="num">01</span><b>یه سفر دونفره</b><small>یه مسیر تازه، کلی عکس و خاطره</small></button><button class="choice" data-wish="قرار"><span class="num">02</span><b>یه قرارِ ساده و قشنگ</b><small>قدم زدن، حرف زدن و خندیدن</small></button><button class="choice" data-wish="آینده"><span class="num">03</span><b>ساختنِ روزهای بهتر</b><small>با صبوری، احترام و کنار هم بودن</small></button><button class="choice" data-wish="غافلگیری"><span class="num">04</span><b>یه سورپرایزِ غیرمنتظره</b><small>از اون لحظه‌هایی که تا مدت‌ها یادت می‌مونه</small></button></div><div class="response" id="wishResponse" aria-live="polite"></div><div class="actions"><button class="gold" id="next3" disabled>حالا نامه‌ی آخر… ←</button></div></div></section>
 
-<section class="scene" id="s4"><div class="wrap"><div class="kicker">فصل چهارم · فقط من و تو</div><h1 class="headline">کاش همین حالا…<br><em>کنار هم بودیم</em></h1><p class="sub">نه پشتِ صفحه‌ی گوشی، نه از دور… درست همین‌جا، کنار هم.</p><div class="intimate-stage"><span class="tiny-heart h1">♥</span><span class="tiny-heart h2">♡</span><span class="tiny-heart h3">♥</span><div class="couple-photo-frame"><img class="couple-photo-real" src="https://images.pexels.com/photos/6324455/pexels-photo-6324455.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="زوجی در آغوش هم زیر نور غروب، عکس تزئینی و خیالی" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="couple-photo-fallback">♡</span><span class="photo-stamp">JUST US · ALWAYS</span></div><p class="intimate-caption">تصور کن سرت رو آروم به شونه‌م تکیه دادی… <em>دستت توی دستمه و هیچ‌کدوم عجله‌ای برای تموم شدن این لحظه نداریم.</em></p></div><div class="intimate-words"><p>نگاهت می‌کنم و بی‌اینکه چیزی بگم، لبخند می‌زنم؛ چون بعضی حرف‌ها وقتی چشم‌هات روبه‌روی چشم‌هامه، دیگه نیازی به گفتن ندارن.</p><p>اگه الان کنارم بودی، محکم بغلت می‌کردم؛ نه برای اینکه زمان متوقف بشه… برای اینکه دلم می‌خواد این لحظه رو تا جایی که می‌شه زندگی کنم.</p><p>تو همون آدمی هستی که دلم می‌خواد از نزدیک ببینمش، نه فقط توی خیال و صفحه‌ی گوشی. ♥</p></div><div class="actions"><button class="gold" id="next4">یه حرف دیگه مونده، فقط برای تو ←</button></div></div></section>
+<section class="scene" id="s4"><div class="wrap"><div class="kicker">فصل چهارم · فقط من و تو</div><h1 class="headline">کاش همین حالا…<br><em>کنار هم بودیم</em></h1><p class="sub">نه پشتِ صفحه‌ی گوشی، نه از دور… درست همین‌جا، کنار هم.</p><div class="intimate-stage"><span class="tiny-heart h1">♥</span><span class="tiny-heart h2">♡</span><span class="tiny-heart h3">♥</span><div class="couple-photo-frame"><img class="couple-photo-real" src="https://images.pexels.com/photos/5055872/pexels-photo-5055872.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="زوجی در آغوش هم زیر نور غروب، عکس تزئینی و خیالی" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="couple-photo-fallback">♡</span><span class="photo-stamp">JUST US · ALWAYS</span></div><p class="intimate-caption">تصور کن سرت رو آروم به شونه‌م تکیه دادی… <em>دستت توی دستمه و هیچ‌کدوم عجله‌ای برای تموم شدن این لحظه نداریم.</em></p></div><div class="intimate-words"><p>نگاهت می‌کنم و بی‌اینکه چیزی بگم، لبخند می‌زنم؛ چون بعضی حرف‌ها وقتی چشم‌هات روبه‌روی چشم‌هامه، دیگه نیازی به گفتن ندارن.</p><p>اگه الان کنارم بودی، محکم بغلت می‌کردم؛ نه برای اینکه زمان متوقف بشه… برای اینکه دلم می‌خواد این لحظه رو تا جایی که می‌شه زندگی کنم.</p><p>تو همون آدمی هستی که دلم می‌خواد از نزدیک ببینمش، نه فقط توی خیال و صفحه‌ی گوشی. ♥</p></div><div class="actions"><button class="gold" id="next4">یه حرف دیگه مونده، فقط برای تو ←</button></div></div></section>
 <section class="scene" id="s5"><div class="wrap"><div class="kicker">فصل آخر · حرف دلم</div><h1 class="headline">و حالا…<br><em>حرفی برای تو</em></h1><p class="sub">تا اینجا انتخاب کردی، یک خاطره رو قاب گرفتی و آرزوت رو گفتی. فقط یک چیز مونده؛ حرفی که از اول برای گفتنش این شب رو ساختم.</p><div class="final"><div class="heart">♥</div><h2>برای تو، یمنوکم</h2><p>بعضی آدم‌ها فقط وارد زندگی آدم نمی‌شن؛ کم‌کم می‌شن بخشی از فکرهای روزانه، لبخندهای بی‌دلیل و آرزوهای قشنگش.</p><button class="gold" id="reveal">نامه‌ی آخر رو باز کن</button></div><article class="secret" id="secret"><div class="kicker" style="color:#a76b76;text-align:center">نامه‌ای از طرف ایمانو</div><h3>یمنوکمِ من…</h3><p>نمی‌خوام با جمله‌های قشنگِ تکراری غافلگیرت کنم. فقط می‌خوام بدونی بودنت برای من یک اتفاق معمولی نیست. از خنده‌هات، از حرف زدن‌هامون، حتی از لحظه‌های ساده‌ای که شاید خودت یادت نمونه، برای من چیزهایی می‌مونه که با هیچ هدیه‌ای عوضشون نمی‌کنم.</p><p>نمی‌تونم قول بدم همه‌ی روزها بی‌نقص باشن؛ اما می‌تونم بگم دلم می‌خواد توی روزهای خوبت کنارت ذوق کنم، روزهای سختت رو تنها نذاری و برای ساختن خاطره‌های قشنگ‌تر تلاش کنم.</p><p>اگر از این سورپرایز فقط یک چیز یادت بمونه، این باشه: تو برای من یک انتخابِ از روی عادت نیستی؛ کسی هستی که با بودنش، خیلی چیزها قشنگ‌تر می‌شن.</p><p class="sign">دوش دالمت، یمنوکم ♥</p><p style="text-align:center">همیشه با عشق، ایمانو</p></article><div class="actions"><button class="ghost" id="restart">از اول دوباره تجربه کن ↻</button></div></div></section>
 </main>
 <script>
 'use strict';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], scenes=[...document.querySelectorAll('.scene')];
-let current=0,photoUrl=null;
-function go(n){current=n;scenes.forEach((s,i)=>s.classList.toggle('active',i===n));$('#chapter').textContent=['یک سورپرایز خصوصی','فصل اول · انتخاب تو','فصل دوم · خاطره‌ی ما','فصل سوم · آرزوی تو','فصل چهارم · من و تو','فصل آخر · حرف دلم'][n];$('#progress').style.width=(n/5*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
-function openEnvelope(){const e=$('#envelope');if(e.classList.contains('open'))return;e.classList.add('open');setTimeout(()=>$('#invitation').classList.add('show'),550);}
-$('#envelope').addEventListener('click',openEnvelope);$('#envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
-$('#start').addEventListener('click',()=>go(1));
-let chosen='';$$('#choices1 .choice').forEach(b=>b.addEventListener('click',()=>{ $$('#choices1 .choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');chosen=b.dataset.answer;const lines={آرامش:'پس سهم تو از امشب، یک آرامشِ طولانیه. دلم می‌خواد کنار هم حتی از سکوت هم لذت ببریم.',ماجراجویی:'پس باید یک روز دل به جاده بزنیم؛ مقصد مهم نیست، خاطره‌ای که می‌سازیم مهمه.',خنده:'این انتخاب رو دوست دارم؛ دلم می‌خواد صدای خنده‌هات یکی از صداهای همیشگی روزهامون باشه.',رویا:'پس آرزوهامون رو کوچیک نکنیم؛ قدم‌به‌قدم برای ساختنشون جلو بریم.'};$('#answer1').innerHTML='<p>'+lines[chosen]+'</p>';$('#answer1').classList.add('show');$('#next1').disabled=false;}));
-$('#next1').addEventListener('click',()=>go(2));$('#next2').addEventListener('click',()=>go(3));$('#next3').addEventListener('click',()=>go(4));$('#next4').addEventListener('click',()=>go(5));
-$('#photoFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f||!f.type.startsWith('image/'))return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);$('#photoPreview').src=photoUrl;$('#photoPreview').style.display='block';$('#photoPlaceholder').style.display='none';$('#photoStatus').textContent='عکس انتخاب شد؛ قابِ شما آماده‌ست ♥';});
-const wishes={سفر:'پس یه روز باید راه بیفتیم؛ مقصد هرجا که باشه، خاطره‌ش مال خودمونه.',قرار:'گاهی قشنگ‌ترین خوشبختی همین لحظه‌های ساده‌ست؛ دلم می‌خواد بیشتر ازشون بسازیم.',آینده:'آرزو می‌کنم هر روز بلدتر بشیم هوای دل همدیگه رو داشته باشیم.',غافلگیری:'پس این یکی رو می‌ذارم به حساب یه قرارِ مخفی؛ یه روزی که اصلاً انتظارش رو نداری.'};$('#choices3 .choice').forEach(b=>b.addEventListener('click',()=>{$('#choices3 .choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('#wishResponse').innerHTML='<p>'+wishes[b.dataset.wish]+'</p>';$('#wishResponse').classList.add('show');$('#next3').disabled=false;}));
-$('#reveal').addEventListener('click',()=>{$('#secret').classList.add('show');$('#reveal').textContent='نامه باز شد ♥';$('#reveal').disabled=true;$('#secret').scrollIntoView({behavior:'smooth',block:'center'});});
-$('#restart').addEventListener('click',()=>{go(0);$('#envelope').classList.remove('open');$('#invitation').classList.remove('show');$('#answer1').classList.remove('show');$('#next1').disabled=true;$('#choices1 .choice').forEach(x=>x.classList.remove('selected'));$('#wishResponse').classList.remove('show');$('#next3').disabled=true;$('#choices3 .choice').forEach(x=>x.classList.remove('selected'));chosen='';$('#secret').classList.remove('show');$('#reveal').disabled=false;$('#reveal').textContent='نامه‌ی آخر رو باز کن';});
-const stars=$('#stars');for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.animationDuration=(2+Math.random()*4)+'s';stars.appendChild(s);}
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const scenes=$$('.scene');
+const chapterNames=['یک سورپرایز خصوصی','فصل اول · انتخاب تو','فصل دوم · خاطره‌ی ما','فصل سوم · آرزوی تو','فصل چهارم · من و تو','فصل آخر · حرف دلم'];
+let photoUrl=null,chosen='';
+function go(n){
+ if(!Number.isInteger(n)||n<0||n>=scenes.length)return;
+ scenes.forEach((s,i)=>s.classList.toggle('active',i===n));
+ const chapter=$('#chapter'),progress=$('#progress');
+ if(chapter)chapter.textContent=chapterNames[n]||'یک سورپرایز خصوصی';
+ if(progress)progress.style.width=(n/Math.max(1,scenes.length-1)*100)+'%';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function response(el,message){
+ if(!el)return;
+ el.textContent='';
+ const p=document.createElement('p');p.textContent=message;el.appendChild(p);el.classList.add('show');
+}
+function openEnvelope(){
+ const e=$('#envelope'),inv=$('#invitation');
+ if(!e||!inv||e.classList.contains('open'))return;
+ e.classList.add('open');window.setTimeout(()=>inv.classList.add('show'),550);
+}
+const envelope=$('#envelope');
+if(envelope){
+ envelope.addEventListener('click',openEnvelope);
+ envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
+}
+$('#start')?.addEventListener('click',()=>go(1));
+const answers={
+ 'آرامش':'پس سهم تو از امشب، یک آرامشِ طولانیه. دلم می‌خواد کنار هم حتی از سکوت هم لذت ببریم.',
+ 'ماجراجویی':'پس باید یک روز دل به جاده بزنیم؛ مقصد مهم نیست، خاطره‌ای که می‌سازیم مهمه.',
+ 'خنده':'این انتخاب رو دوست دارم؛ دلم می‌خواد صدای خنده‌هات یکی از صداهای همیشگی روزهامون باشه.',
+ 'رویا':'پس آرزوهامون رو کوچیک نکنیم؛ قدم‌به‌قدم برای ساختنشون جلو بریم.'
+};
+$$('#choices1 .choice').forEach(b=>b.addEventListener('click',()=>{
+ $$('#choices1 .choice').forEach(x=>x.classList.remove('selected'));
+ b.classList.add('selected');chosen=b.dataset.answer||'';
+ response($('#answer1'),answers[chosen]||'چه انتخاب قشنگی ♥');
+ const next=$('#next1');if(next)next.disabled=false;
+}));
+$('#next1')?.addEventListener('click',()=>{if(chosen)go(2);});
+$('#next2')?.addEventListener('click',()=>go(3));
+$('#next3')?.addEventListener('click',()=>{if($('#wishResponse')?.classList.contains('show'))go(4);});
+$('#next4')?.addEventListener('click',()=>go(5));
+const photoInput=$('#photoFile');
+photoInput?.addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const status=$('#photoStatus');
+ if(!file.type||!file.type.startsWith('image/')){
+  if(status)status.textContent='لطفاً یک فایل تصویری انتخاب کن.';
+  photoInput.value='';return;
+ }
+ if(photoUrl)URL.revokeObjectURL(photoUrl);
+ photoUrl=URL.createObjectURL(file);
+ const preview=$('#photoPreview'),placeholder=$('#photoPlaceholder');
+ if(preview){preview.src=photoUrl;preview.style.display='block';}
+ if(placeholder)placeholder.style.display='none';
+ if(status)status.textContent='عکس انتخاب شد؛ قابِ شما آماده‌ست ♥';
+});
+const wishes={
+ 'سفر':'پس یه روز باید راه بیفتیم؛ مقصد هرجا که باشه، خاطره‌ش مال خودمونه.',
+ 'قرار':'گاهی قشنگ‌ترین خوشبختی همین لحظه‌های ساده‌ست؛ دلم می‌خواد بیشتر ازشون بسازیم.',
+ 'آینده':'آرزو می‌کنم هر روز بلدتر بشیم هوای دل همدیگه رو داشته باشیم.',
+ 'غافلگیری':'پس این یکی رو می‌ذارم به حساب یه قرارِ مخفی؛ یه روزی که اصلاً انتظارش رو نداری.'
+};
+$$('#choices3 .choice').forEach(b=>b.addEventListener('click',()=>{
+ $$('#choices3 .choice').forEach(x=>x.classList.remove('selected'));
+ b.classList.add('selected');response($('#wishResponse'),wishes[b.dataset.wish]||'این آرزو رو به خاطر می‌سپارم ♥');
+ const next=$('#next3');if(next)next.disabled=false;
+}));
+const reveal=$('#reveal');
+reveal?.addEventListener('click',()=>{
+ const secret=$('#secret');
+ if(secret){secret.classList.add('show');secret.scrollIntoView({behavior:'smooth',block:'center'});}
+ reveal.textContent='نامه باز شد ♥';reveal.disabled=true;
+});
+$('#restart')?.addEventListener('click',()=>{
+ if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;
+ if(photoInput)photoInput.value='';
+ const preview=$('#photoPreview'),placeholder=$('#photoPlaceholder'),status=$('#photoStatus');
+ if(preview){preview.removeAttribute('src');preview.style.display='none';}
+ if(placeholder)placeholder.style.display='inline';
+ if(status)status.textContent='هنوز عکسی انتخاب نشده؛ می‌تونی این بخش رو هم رد کنی.';
+ go(0);if(envelope)envelope.classList.remove('open');
+ const invitation=$('#invitation');if(invitation)invitation.classList.remove('show');
+ ['#answer1','#wishResponse','#secret'].forEach(s=>{const el=$(s);if(el){el.classList.remove('show');el.textContent='';}});
+ ['#next1','#next3'].forEach(s=>{const el=$(s);if(el)el.disabled=true;});
+ $$('#choices1 .choice, #choices3 .choice').forEach(x=>x.classList.remove('selected'));
+ chosen='';if(reveal){reveal.disabled=false;reveal.textContent='نامه‌ی آخر رو باز کن';}
+});
+const stars=$('#stars');
+if(stars){
+ const fragment=document.createDocumentFragment();
+ for(let i=0;i<48;i++){
+  const star=document.createElement('i');star.className='star';
+  star.style.left=(Math.random()*100)+'%';star.style.top=(Math.random()*100)+'%';
+  star.style.animationDelay=(Math.random()*3)+'s';star.style.animationDuration=(2+Math.random()*4)+'s';
+  fragment.appendChild(star);
+ }
+ stars.appendChild(fragment);
+}
 </script></body></html>
