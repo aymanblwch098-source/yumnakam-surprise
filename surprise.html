@@ -21,9 +21,85 @@ main{position:relative;z-index:1}.scene{min-height:100svh;padding:100px 18px 55p
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .intimate-stage{position:relative;max-width:570px;margin:28px auto 22px;padding:20px 14px 14px;border:1px solid #d8b78366;background:radial-gradient(ellipse at 50% 35%,#70405266,#211522 68%);box-shadow:0 24px 70px #0007;overflow:hidden}.intimate-stage:before,.intimate-stage:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #e8c99a22;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%)}.intimate-stage:after{width:240px;height:240px}.couple-art{position:relative;z-index:1;width:100%;max-height:340px;display:block;filter:drop-shadow(0 14px 24px #08050b99)}.intimate-caption{position:relative;z-index:2;margin:0 auto 4px;max-width:440px;color:#f0d7d0;font-size:12px;line-height:2.5}.intimate-caption em{color:#efc6c4;font-style:normal}.tiny-heart{position:absolute;color:#efc6c4;opacity:.75;animation:floatHeart 5s ease-in-out infinite}.tiny-heart.h1{top:18%;left:17%;font-size:19px}.tiny-heart.h2{top:29%;right:15%;font-size:13px;animation-delay:1.2s}.tiny-heart.h3{bottom:22%;left:12%;font-size:11px;animation-delay:2s}@keyframes floatHeart{50%{transform:translateY(-13px);opacity:1}}.intimate-words{max-width:530px;margin:20px auto 0;padding:20px 22px;border-right:2px solid #d8b78399;text-align:right;background:#ffffff06}.intimate-words p{margin:0;color:#d9c8c5;font-size:12px;line-height:2.6}.intimate-words p+p{margin-top:8px}
+
+/* Luxury romantic art direction */
+:root{--bg:#160e16;--wine:#63394b;--rose:#e6aeb8;--gold:#e5c69a;--cream:#fff2eb;--muted:#c7b4b5;--line:#e5c69a55}
+body{background:radial-gradient(ellipse at 12% 18%,#65394b66 0,transparent 34%),radial-gradient(ellipse at 88% 70%,#70415444 0,transparent 33%),linear-gradient(145deg,#1b101b 0%,#120d15 48%,#21121d 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:radial-gradient(#f5d9c8 0.6px,transparent .8px);background-size:27px 27px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+header{height:68px;padding:0 clamp(16px,4vw,48px);background:linear-gradient(90deg,#1b111bdc,#2a1825e8,#1b111bdc);border-bottom:1px solid #e8c99a30;box-shadow:0 8px 35px #08050b55}
+.logo{font-size:19px;letter-spacing:.5px;text-shadow:0 2px 18px #e6aeb855}
+.chapter{font-size:9px;letter-spacing:1.7px;color:#d0b4b5}
+.progress{top:67px;height:2px;background:#fff1}
+.progress i{background:linear-gradient(90deg,#b87986,#f6dfbd,#d59a9f);box-shadow:0 0 12px #e7b9b566}
+.scene{padding:112px 20px 62px}
+.wrap{position:relative;width:min(100%,720px);padding:clamp(10px,2.4vw,22px) 0}
+.kicker{font-size:9px;letter-spacing:2.6px;color:#e8c99a}
+.headline{font-size:clamp(39px,8.5vw,73px);line-height:1.42;letter-spacing:-1.3px;text-shadow:0 5px 35px #0005;margin:20px 0 15px}
+.headline em{color:#f0c4ca;text-shadow:0 0 35px #d98e9f33}
+.sub{font-size:13px;line-height:2.65;color:#d0bec0;max-width:510px}
+.gold{min-height:47px;padding:13px 28px;background:linear-gradient(115deg,#f3dfc1 0%,#e0b98e 48%,#c88d80 100%);border:1px solid #f8e6c9;border-radius:999px;color:#321b26;font-size:12px;letter-spacing:.1px;box-shadow:0 10px 30px #d5a77d25,inset 0 1px #fff9;transition:transform .3s,box-shadow .3s,filter .3s}
+.gold:hover{transform:translateY(-3px);filter:brightness(1.05);box-shadow:0 15px 38px #d5a77d45,inset 0 1px #fff9}
+.gold:disabled{opacity:.42;filter:grayscale(.4);cursor:not-allowed;transform:none;box-shadow:none}
+.ghost{border:1px solid #e8c99a88;border-radius:999px;background:#ffffff09;padding:12px 22px;color:#f2ded7;transition:.25s}
+.ghost:hover{background:#e8c99a18;border-color:#f1d5a5;transform:translateY(-2px)}
+.actions{gap:14px;margin-top:30px}
+.envelope-stage{margin-top:34px}
+.envelope{border-radius:8px 8px 13px 13px;background:linear-gradient(145deg,#a86c79,#62394b 56%,#311d2c);box-shadow:0 30px 75px #0009,0 0 0 8px #e8c99a0b;border-color:#e8c99a99}
+.seal{width:58px;height:58px;background:radial-gradient(circle at 35% 30%,#f6dfbd,#bd827d 70%);box-shadow:0 5px 24px #170b15aa;border-color:#f7e5c9}
+.paper{border:1px solid #fff4e8;border-radius:5px 5px 18px 18px;background:linear-gradient(145deg,#fff3e8,#ead6cc);box-shadow:0 28px 85px #0009,0 0 0 7px #e8c99a0a;padding:clamp(24px,5vw,38px)}
+.paper h2{font-size:25px;letter-spacing:-.4px}
+.paper p{font-size:13px;line-height:2.65}
+.choice-grid{gap:14px;margin:32px auto}
+.choice{min-height:145px;border:1px solid #e7c7a333;border-radius:15px 5px 15px 5px;padding:21px 20px;background:linear-gradient(145deg,#392432dd,#211621ee);box-shadow:0 12px 35px #08050b2b;backdrop-filter:blur(8px);text-align:right}
+.choice:before{width:145px;height:145px;left:-42px;bottom:-76px;background:radial-gradient(circle,#d99aa82c,transparent 68%)}
+.choice:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid #fff1;opacity:.6}
+.choice b{font-size:14px;color:#fff0e9}
+.choice small{font-size:11px;color:#cbb6b8;line-height:2.2}
+.choice .num{font-size:22px;color:#e8c99a}
+.choice:hover,.choice.selected{border-color:#e8c99ac9;background:linear-gradient(145deg,#503044,#2b1b2b);transform:translateY(-4px);box-shadow:0 18px 42px #05030777,0 0 25px #d99aa811}
+.response{border:1px solid #e8c99a77;border-radius:5px 16px 16px 5px;background:linear-gradient(110deg,#e8c99a12,#d99aa812);padding:19px 24px;box-shadow:inset 0 1px #fff1}
+.response p{color:#f5e1dc;font-size:13px;line-height:2.5}
+.memory-card{border:1px solid #e8c99a66;border-radius:18px 5px 18px 5px;padding:18px;gap:22px;background:linear-gradient(135deg,#3b2735ee,#1d1520f2);box-shadow:0 22px 60px #08050b66}
+.memory-card h3{font-size:21px;color:#f5ddd6}
+.memory-card p{font-size:12px;line-height:2.5;color:#cbb8b8}
+.photo{border:6px solid #f0dfd1;border-radius:4px 4px 40px 4px;outline:1px solid #e8c99a99;background:radial-gradient(circle at 50% 40%,#936575,#2b1b2b);box-shadow:0 12px 35px #0007}
+.photo .ph{font-size:64px;color:#f5d5d4;text-shadow:0 0 24px #e9a6b1}
+.file{font-size:12px;color:#f0d2a7;border-bottom-color:#e8c99a;padding:8px 2px}
+.final{border:1px solid #e8c99a88;border-radius:22px 5px 22px 5px;padding:clamp(28px,6vw,48px) 26px;background:radial-gradient(ellipse at 50% 0,#704354,#382438 50%,#211522 100%);box-shadow:0 28px 85px #08050b88,inset 0 1px #fff2;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;inset:9px;border:1px solid #e8c99a22;border-radius:17px 3px 17px 3px;pointer-events:none}
+.final .heart{color:#f3c3ca;text-shadow:0 0 18px #ef9eae99,0 0 45px #ef9eae55;animation:heartPulse 2.8s ease-in-out infinite}
+@keyframes heartPulse{50%{transform:scale(1.1);text-shadow:0 0 25px #ef9eaeaa,0 0 60px #ef9eae77}}
+.final h2{color:#fff0e9;font-size:clamp(27px,6vw,42px)}
+.final p{color:#ead8d6;line-height:2.75}
+.secret{border:1px solid #f7e8d8;border-radius:5px 5px 18px 18px;background:linear-gradient(145deg,#fff3e8,#ead6cc);box-shadow:0 25px 80px #0008;padding:clamp(25px,5vw,42px);position:relative}
+.secret:before{content:"";position:absolute;inset:9px;border:1px solid #b77c8433;border-radius:2px 2px 13px 13px;pointer-events:none}
+.secret h3{font-size:27px}
+.secret p{font-size:13px;line-height:2.8;color:#593c47}
+.secret .sign{font-size:22px;color:#9e5e70;margin-top:26px}
+.intimate-stage{border:1px solid #e8c99a77;border-radius:22px 5px 22px 5px;background:radial-gradient(ellipse at 50% 25%,#81506477,#382338 55%,#1d1520 100%);box-shadow:0 25px 75px #07040b88,inset 0 1px #fff2;padding:22px 18px 17px}
+.intimate-stage:before,.intimate-stage:after{border-color:#e8c99a35}
+.intimate-caption{font-size:13px;color:#f5e1dc}
+.intimate-words{border-right:2px solid #e8c99a;background:linear-gradient(100deg,#ffffff08,#d99aa811);border-radius:0 12px 12px 0;padding:21px 24px}
+.intimate-words p{font-size:13px;color:#ead8d6;line-height:2.8}
+.star{background:#ffe5d4;box-shadow:0 0 10px #f4cba9}
+@media(max-width:600px){
+ header{height:62px;padding:0 15px}.progress{top:61px}
+ .scene{padding:94px 15px 44px}.wrap{padding:8px 0}
+ .headline{font-size:clamp(37px,10vw,54px);line-height:1.5;margin:17px 0 12px}
+ .sub{font-size:12px;line-height:2.6}
+ .choice-grid{gap:10px;margin:25px auto}.choice{min-height:133px;padding:16px 14px;border-radius:13px 4px 13px 4px}
+ .choice b{font-size:13px}.choice small{font-size:10px}
+ .memory-card{grid-template-columns:1fr 112px;gap:13px;padding:12px;border-radius:14px 4px 14px 4px}
+ .photo{max-height:205px;border-width:5px;border-radius:3px 3px 26px 3px}
+ .memory-card h3{font-size:16px}.memory-card p{font-size:10px;line-height:2.3}
+ .intimate-stage{padding:15px 10px 13px}.couple-art{max-height:270px}
+ .intimate-words{padding:17px 17px}.intimate-words p{font-size:12px;line-height:2.65}
+ .final{padding:31px 20px}.secret{padding:25px 20px}
+}
+@media(max-width:380px){.chapter{font-size:7px;letter-spacing:1px}.logo{font-size:16px}.choice{min-height:125px}}
 </style></head>
 <body><div id="stars" aria-hidden="true"></div>
-<header><div class="logo">A story for Yumnakam</div><div class="chapter" id="chapter">A PRIVATE SURPRISE</div></header><div class="progress"><i id="progress"></i></div>
+<header><div class="logo">Yumnakam <span style="font:12px Vazirmatn,sans-serif;color:#e8c9c4">· یمنوکم</span></div><div class="chapter" id="chapter">A PRIVATE SURPRISE</div></header><div class="progress"><i id="progress"></i></div>
 <main>
 <section class="scene active" id="s0"><div class="wrap"><div class="kicker">AN INVITATION · JUST FOR YOU</div><h1 class="headline">امشب،<br><em>یک راز</em><br>منتظر توست.</h1><p class="sub">یمنوکم، این بار نمی‌خوام فقط بگم دوستت دارم… می‌خوام چند دقیقه وارد دنیایی بشی که با فکر تو ساخته شده.</p><div class="envelope-stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت دعوت‌نامه"><div class="flap"></div><div class="seal">Y</div></div><div class="envelope-caption">برای باز کردن دعوت‌نامه، پاکت را لمس کن</div></div><div class="paper" id="invitation"><div class="kicker" style="color:#a76b76;text-align:center">THE ONLY INVITATION</div><h2>به یک شبِ مخصوص دعوتی</h2><p>مهمان عزیز من، یمنوکم…</p><p>برای تو چند لحظه کنار گذاشتم؛ چند انتخاب، یک خاطره، یک انتخاب و حرفی که شاید گفتنش رو همیشه عقب انداختم. عجله نکن. این چند دقیقه فقط مال توئه.</p><p style="text-align:center">با عشق، ایمانو ♥</p><div class="actions"><button class="gold" id="start">دعوت رو قبول می‌کنم ←</button></div></div></div></section>
 <section class="scene" id="s1"><div class="wrap"><div class="kicker">CHAPTER 01 · YOUR LITTLE WORLD</div><h1 class="headline">اگه امشب<br><em>همه‌چی دست تو بود…</em></h1><p class="sub">کدوم لحظه رو انتخاب می‌کردی؟ انتخابت رو لمس کن؛ جواب تو، داستان بعدی رو باز می‌کنه.</p><div class="choice-grid" id="choices1">
