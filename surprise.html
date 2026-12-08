@@ -39,7 +39,7 @@ main{position:relative;z-index:1}.scene{min-height:100svh;padding:100px 18px 55p
 </main>
 <script>
 'use strict';
-const $=s=>document.querySelector(s), scenes=[...document.querySelectorAll('.scene')];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], scenes=[...document.querySelectorAll('.scene')];
 let current=0,photoUrl=null;
 function go(n){current=n;scenes.forEach((s,i)=>s.classList.toggle('active',i===n));$('#chapter').textContent=['A PRIVATE SURPRISE','CHAPTER 01 · YOUR CHOICE','CHAPTER 02 · YOUR MEMORY','CHAPTER 03 · YOUR WISH','CHAPTER 04 · JUST THE TWO OF US','THE LAST CHAPTER'][n];$('#progress').style.width=(n/5*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
 function openEnvelope(){const e=$('#envelope');if(e.classList.contains('open'))return;e.classList.add('open');setTimeout(()=>$('#invitation').classList.add('show'),550);}
