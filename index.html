@@ -185,7 +185,7 @@ main{z-index:1}
 <section class="scene" id="s5"><div class="wrap">
 <div class="kicker">فصل پنجم · چند سؤال از دل</div>
 <h1 class="headline">حالا نوبت توئه…<br><em>صادقانه جواب بده</em></h1>
-<p class="sub">جواب درست و غلطی وجود نداره. هرچی توی دلت هست بنویس؛ پاسخ‌ها روی همین گوشی ذخیره می‌شن.</p>
+<p class="sub">جواب درست و غلطی وجود نداره. هرچی توی دلت هست بنویس؛ پاسخ‌ها برای ایمانو ارسال می‌شن و فقط پنل مدیریت بهشون دسترسی داره.</p>
 <div class="question-card"><h3><span class="qnum">01</span> کدوم لحظه کنار من بیشتر از همه به دلت نشسته؟</h3><textarea data-question="لحظه‌ی به‌یادموندنی" placeholder="هرچی دوست داری بنویس…"></textarea></div>
 <div class="question-card"><h3><span class="qnum">02</span> اگه همین الان کنار هم بودیم، اولین چیزی که می‌گفتی چی بود؟</h3><textarea data-question="اولین حرف" placeholder="جوابت رو اینجا بنویس…"></textarea></div>
 <div class="question-card"><h3><span class="qnum">03</span> دوست داری چه خاطره‌ای رو با هم بسازیم؟</h3><textarea data-question="خاطره‌ی آینده" placeholder="آرزوت رو تعریف کن…"></textarea></div>
@@ -193,8 +193,8 @@ main{z-index:1}
 <div class="question-card"><h3><span class="qnum">05</span> یه حرفی که شاید تا حالا بهم نگفتی؟</h3><textarea data-question="حرف نگفته" placeholder="این یکی فقط از دل خودت…"></textarea></div>
 <div class="actions"><button class="gold" id="saveAnswers">جواب‌هام تموم شد ♥</button><button class="ghost" id="toRooms">رفتن به اتاق‌های مخفی ←</button></div>
 <div class="response" id="savedNotice" aria-live="polite"></div>
-<div class="admin-box" id="adminBox"><h3>پاسخ‌های ذخیره‌شده روی این دستگاه</h3><pre id="adminAnswers"></pre><p>برای دیدن پاسخ‌ها روی دستگاه خودت، یمنا باید این داده‌ها را به تو منتقل کند. این نسخه هنوز همگام‌سازی آنلاین ندارد.</p></div>
-<div class="actions"><button class="ghost" id="adminView">نمایش پنل پاسخ‌ها روی همین گوشی</button></div>
+<div class="admin-box" id="adminBox"><h3>پاسخ‌های یمنا</h3><pre id="adminAnswers"></pre><p>پاسخ‌ها از فضای ابری دریافت می‌شن و فقط با رمز مدیریت نمایش داده می‌شن.</p></div>
+<div class="actions"><button class="ghost" id="adminView">نمایش پاسخ‌های یمنا (مدیریت)</button></div>
 </div></section>
 <section class="scene" id="s6"><div class="wrap">
 <div class="kicker">فصل ششم · سه درِ مخفی</div><h1 class="headline">هر در،<br><em>یک غافلگیری</em></h1>
@@ -325,20 +325,41 @@ $('#musicFile')?.addEventListener('change',e=>{
  if(audio){audio.src=musicUrl;audio.style.display='block';audio.load();}
  if(status)status.textContent='آهنگ انتخاب شد؛ برای پخش دکمه‌ی ▶ را بزن.';
 });
-/* Save answers locally. They are not transmitted to another device. */
-const ANSWER_KEY='yumnakam_surprise_answers_v1';
-$('#saveAnswers')?.addEventListener('click',()=>{
- const data={savedAt:new Date().toISOString(),answers:{}};
- $('[data-question]').forEach(el=>data.answers[el.dataset.question]=el.value.trim());
- try{localStorage.setItem(ANSWER_KEY,JSON.stringify(data));response($('#savedNotice'),'جواب‌هات روی همین گوشی ذخیره شد. ♥');}
- catch(err){response($('#savedNotice'),'ذخیره‌سازی در این مرورگر در دسترس نیست؛ جواب‌ها رو قبل از بستن صفحه کپی کن.');}
+/* Send Yumna's answers to the private Supabase-backed endpoint. */
+const RESPONSE_ENDPOINT='https://aqllrbenqxnotgmuvxnw.supabase.co/functions/v1/love-responses';
+const PUBLIC_API_KEY='sb_publishable_g_xfSg3zfgYATQ9KLrBOuA_QHjhaV55';
+async function responseRequest(payload, extraHeaders={}){
+ const res=await fetch(RESPONSE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_API_KEY,...extraHeaders},body:JSON.stringify(payload)});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error(data.error||'ارتباط با سرور برقرار نشد');
+ return data;
+}
+$('#saveAnswers')?.addEventListener('click',async()=>{
+ const answers={};
+ $('[data-question]').forEach(el=>answers[el.dataset.question]=el.value.trim());
+ const button=$('#saveAnswers');if(button){button.disabled=true;button.textContent='در حال ارسال…';}
+ try{
+  await responseRequest({action:'submit',answers});
+  response($('#savedNotice'),'جواب‌هات با موفقیت ارسال شد؛ حالا از دستگاه خودت هم می‌تونی ببینیشون. ♥');
+ }catch(err){
+  response($('#savedNotice'),'ارسال انجام نشد: '+err.message+' لطفاً اینترنت رو بررسی کن و دوباره بزن.');
+ }finally{if(button){button.disabled=false;button.textContent='جواب‌هام تموم شد ♥';}}
 });
-$('#adminView')?.addEventListener('click',()=>{
- const box=$('#adminBox'),pre=$('#adminAnswers');let data=null;
- try{data=JSON.parse(localStorage.getItem(ANSWER_KEY)||'null');}catch(e){}
- if(!data){response($('#savedNotice'),'هنوز جوابی روی این دستگاه ذخیره نشده.');return;}
- if(pre)pre.textContent=Object.entries(data.answers||{}).map(([q,a])=>q+'\n'+(a||'—')).join('\n\n');
- box?.classList.toggle('show');
+$('#adminView')?.addEventListener('click',async()=>{
+ const password=window.prompt('رمز مدیریت رو وارد کن:');
+ if(!password)return;
+ const button=$('#adminView'),box=$('#adminBox'),pre=$('#adminAnswers');
+ if(button)button.disabled=true;
+ try{
+  const rows=await responseRequest({action:'list'},{'x-admin-password':password});
+  if(!Array.isArray(rows)||!rows.length){response($('#savedNotice'),'هنوز پاسخی ثبت نشده.');box?.classList.remove('show');return;}
+  if(pre)pre.textContent=rows.map((row,index)=>{
+   const answers=Object.entries(row.answers||{}).map(([q,a])=>q+'\\n'+(a||'—')).join('\\n\\n');
+   return 'پاسخ شماره '+(index+1)+' · '+new Date(row.created_at).toLocaleString('fa-IR')+'\\n'+answers;
+  }).join('\\n\\n────────────\\n\\n');
+  box?.classList.add('show');
+ }catch(err){response($('#savedNotice'),'ورود یا دریافت پاسخ‌ها ناموفق بود: '+err.message);}
+ finally{if(button)button.disabled=false;}
 });
 /* Each secret room has its own passphrase prompt. */
 const roomCodes={letter:'YUMN',promise:'YEMNA',dream:'DOOST'};
