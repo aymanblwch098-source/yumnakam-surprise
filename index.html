@@ -193,7 +193,7 @@ main{z-index:1}
 <div class="question-card"><h3><span class="qnum">05</span> یه حرفی که شاید تا حالا بهم نگفتی؟</h3><textarea data-question="حرف نگفته" placeholder="این یکی فقط از دل خودت…"></textarea></div>
 <div class="actions"><button class="gold" id="saveAnswers">جواب‌هام تموم شد ♥</button><button class="ghost" id="toRooms">رفتن به اتاق‌های مخفی ←</button></div>
 <div class="response" id="savedNotice" aria-live="polite"></div>
-<div class="admin-box" id="adminBox"><h3>پاسخ‌های ذخیره‌شده روی این دستگاه</h3><pre id="adminAnswers"></pre><p>برای دیدن پاسخ‌ها روی دستگاه خودت، فاطی باید این داده‌ها را به تو منتقل کند. این نسخه هنوز همگام‌سازی آنلاین ندارد.</p></div>
+<div class="admin-box" id="adminBox"><h3>پاسخ‌های ذخیره‌شده روی این دستگاه</h3><pre id="adminAnswers"></pre><p>برای دیدن پاسخ‌ها روی دستگاه خودت، یمنا باید این داده‌ها را به تو منتقل کند. این نسخه هنوز همگام‌سازی آنلاین ندارد.</p></div>
 <div class="actions"><button class="ghost" id="adminView">نمایش پنل پاسخ‌ها روی همین گوشی</button></div>
 </div></section>
 <section class="scene" id="s6"><div class="wrap">
@@ -341,7 +341,7 @@ $('#adminView')?.addEventListener('click',()=>{
  box?.classList.toggle('show');
 });
 /* Each secret room has its own passphrase prompt. */
-const roomCodes={letter:'YUMN',promise:'FATI',dream:'DOOST'};
+const roomCodes={letter:'YUMN',promise:'YEMNA',dream:'DOOST'};
 $('.room-tile').forEach(tile=>tile.addEventListener('click',()=>{
  const key=tile.dataset.room,code=window.prompt('رمز این اتاق رو وارد کن:');
  if(code===null)return;
