@@ -111,8 +111,15 @@ main{position:relative;z-index:1}
 .memory-gallery img{width:100%;height:150px;display:block;object-fit:cover}
 .memory-gallery figcaption{font-size:10px;color:#806c70;padding-top:8px}
 @media(max-width:600px){.couple-photo-frame{height:clamp(220px,70vw,330px);border-width:5px}.memory-gallery{gap:7px;margin:17px auto 23px}.memory-gallery figure{padding:4px 4px 8px}.memory-gallery img{height:115px}.memory-gallery figcaption{font-size:9px}}
+
+/* Floating romantic hearts */
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2;isolation:isolate}
+.float-heart{position:absolute;bottom:-52px;left:var(--left);font-size:var(--size);line-height:1;color:#c77d91;opacity:0;filter:drop-shadow(0 3px 7px #b8758330);animation:heart-rise var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
+.float-heart:nth-child(3n){color:#b58a61}.float-heart:nth-child(4n){color:#d99aa8}
+@keyframes heart-rise{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.72);opacity:0}10%{opacity:.42}55%{transform:translate3d(var(--drift),-55vh,0) rotate(12deg) scale(1);opacity:.28}90%{opacity:.16}100%{transform:translate3d(calc(var(--drift) * -0.5),-112vh,0) rotate(-8deg) scale(.82);opacity:0}}
+@media(prefers-reduced-motion:reduce){.float-heart{display:none}}
 </style></head>
-<body><div id="stars" aria-hidden="true"></div>
+<body><div id="stars" aria-hidden="true"></div><div id="hearts" aria-hidden="true"></div>
 <header><div class="logo">Yumnakam <span style="font:12px Vazirmatn,sans-serif;color:#a8757c">· یمنوکم</span></div><div class="chapter" id="chapter">یک سورپرایز خصوصی</div></header><div class="progress"><i id="progress"></i></div>
 <main>
 <section class="scene active" id="s0"><div class="wrap"><div class="kicker">یک دعوت‌نامه، فقط برای تو</div><h1 class="headline">امشب،<br><em>یک راز</em><br>منتظر توست.</h1><p class="sub">یمنوکم، این بار نمی‌خوام فقط بگم دوستت دارم… می‌خوام چند دقیقه وارد دنیایی بشی که با فکر تو ساخته شده.</p><div class="envelope-stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت دعوت‌نامه"><div class="flap"></div><div class="seal">Y</div></div><div class="envelope-caption">برای باز کردن دعوت‌نامه، پاکت را لمس کن</div></div><div class="paper" id="invitation"><div class="kicker" style="color:#a76b76;text-align:center">دعوت‌نامه‌ی مخصوص تو</div><h2>به یک شبِ مخصوص دعوتی</h2><p>مهمان عزیز من، یمنوکم…</p><p>برای تو چند لحظه کنار گذاشتم؛ چند انتخاب، یک خاطره، یک انتخاب و حرفی که شاید گفتنش رو همیشه عقب انداختم. عجله نکن. این چند دقیقه فقط مال توئه.</p><p style="text-align:center">با عشق، ایمانو ♥</p><div class="actions"><button class="gold" id="start">دعوت رو قبول می‌کنم ←</button></div></div></div></section>
@@ -219,6 +226,18 @@ $('#restart')?.addEventListener('click',()=>{
  $$('#choices1 .choice, #choices3 .choice').forEach(x=>x.classList.remove('selected'));
  chosen='';if(reveal){reveal.disabled=false;reveal.textContent='نامه‌ی آخر رو باز کن';}
 });
+const hearts=$('#hearts');
+if(hearts){
+ const fragment=document.createDocumentFragment();
+ const symbols=['♥','♡','❤'];
+ for(let i=0;i<17;i++){
+  const heart=document.createElement('span');heart.className='float-heart';heart.textContent=symbols[i%symbols.length];
+  heart.style.setProperty('--left',(3+Math.random()*94)+'%');heart.style.setProperty('--size',(11+Math.random()*17)+'px');
+  heart.style.setProperty('--duration',(12+Math.random()*13)+'s');heart.style.setProperty('--delay',(-Math.random()*24)+'s');
+  heart.style.setProperty('--drift',(-35+Math.random()*70)+'px');fragment.appendChild(heart);
+ }
+ hearts.appendChild(fragment);
+}
 const stars=$('#stars');
 if(stars){
  const fragment=document.createDocumentFragment();
